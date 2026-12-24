@@ -132,13 +132,13 @@
                             <span class="font-semibold text-[#495E4F]">VERIFIED</span>
                         </div>
                         <div class="mt-2.5 space-y-1.5 font-mono text-[10px]">
-                            <div class="flex items-center justify-between text-[#261B15]">
-                                <span>#LP-204 · Jalan Rusak</span>
-                                <span class="text-[#495E4F]">Selesai</span>
+                            <div class="flex items-center justify-between gap-2 text-[#261B15]">
+                                <span class="truncate">#LP-204 · Jalan Rusak</span>
+                                <span class="shrink-0 text-[#495E4F]">Selesai</span>
                             </div>
-                            <div class="flex items-center justify-between text-[#6E5A4B]">
-                                <span>#LP-205 · Lampu Jalan</span>
-                                <span class="text-[#A85D34]">Proses</span>
+                            <div class="flex items-center justify-between gap-2 text-[#6E5A4B]">
+                                <span class="truncate">#LP-205 · Lampu Jalan</span>
+                                <span class="shrink-0 text-[#A85D34]">Proses</span>
                             </div>
                         </div>
                     </div>
