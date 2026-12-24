@@ -103,29 +103,6 @@ class ProjectSeeder extends Seeder
                 'sort_order' => 4,
             ],
             [
-                'slug' => 'ticketwave-fe',
-                'title' => 'TicketWave',
-                'subtitle' => 'Concert E-Ticketing Platform dengan QR Code & Live Scanner',
-                'category' => 'web',
-                'badge' => 'Web & Mobile · TypeScript',
-                'description' => 'Aplikasi pemesanan tiket konser modern yang mendukung pembuatan e-ticket ber-QR Code otomatis serta pemindaian QR langsung di pintu masuk venue menggunakan kamera perangkat secara real-time.',
-                'challenge' => 'Memastikan alur pemesanan tiket hingga validasi check-in QR di gerbang berjalan cepat, akurat, dan bebas bug lintas perangkat web maupun mobile.',
-                'solution' => 'Mengembangkan frontend Next.js 16 + TypeScript + React Compiler dengan integrasi `qrcode` generator, `html5-qrcode` live scanner, serta unit test otomatis di jalur lib aplikasi.',
-                'image' => null,
-                'preview_type' => 'ticket',
-                'metrics' => [
-                    ['label' => 'Bahasa', 'value' => 'TypeScript'],
-                    ['label' => 'Check-In', 'value' => 'Live QR'],
-                    ['label' => 'Target', 'value' => 'Web + Mob'],
-                    ['label' => 'Engine', 'value' => 'Next.js 16'],
-                ],
-                'tech_stack' => ['Next.js 16', 'TypeScript', 'Tailwind v4', 'QR Generator', 'HTML5 QR Scanner'],
-                'live_url' => 'https://github.com/yoelsiahaan551/TicketWave-FE',
-                'secondary_url' => null,
-                'featured' => false,
-                'sort_order' => 5,
-            ],
-            [
                 'slug' => 'smartschool-perpustakaan',
                 'title' => 'SmartSchool & Perpustakaan',
                 'subtitle' => 'Suite Sistem Informasi Sekolah & Perpustakaan Digital',
@@ -146,7 +123,7 @@ class ProjectSeeder extends Seeder
                 'live_url' => 'https://github.com/yoelsiahaan551/SmartSchool-frontend',
                 'secondary_url' => 'https://github.com/yoelsiahaan551/Perpustakaan',
                 'featured' => false,
-                'sort_order' => 6,
+                'sort_order' => 5,
             ],
         ];
 

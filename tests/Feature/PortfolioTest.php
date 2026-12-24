@@ -22,7 +22,8 @@ class PortfolioTest extends TestCase
         $response->assertSee('Bersantai Sejenak');
         $response->assertSee('BradkeryWeb');
         $response->assertSee('Pengaduan Masyarakat');
-        $response->assertSee('TicketWave');
+        $response->assertSee('SmartSchool &amp; Perpustakaan', false);
+        $response->assertDontSee('TicketWave');
     }
 
     public function test_project_detail_endpoint_returns_json(): void

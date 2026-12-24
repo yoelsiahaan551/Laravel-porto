@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-    initCursorSpotlight();
     initMobileMenu();
     initHeroModeSwitcher();
     initHeroViewportGallery();
@@ -9,22 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollReveal();
     initInquiryForm();
 });
-
-/**
- * Ambient spotlight following cursor on hero & showcase surfaces
- */
-function initCursorSpotlight() {
-    const spotlight = document.getElementById('cursor-spotlight');
-    if (!spotlight || window.matchMedia('(pointer: coarse)').matches) return;
-
-    let rafId = null;
-    window.addEventListener('mousemove', (e) => {
-        if (rafId) cancelAnimationFrame(rafId);
-        rafId = requestAnimationFrame(() => {
-            spotlight.style.background = `radial-gradient(640px circle at ${e.clientX}px ${e.clientY}px, rgba(16, 185, 129, 0.07), rgba(245, 158, 11, 0.04) 38%, transparent 72%)`;
-        });
-    });
-}
 
 /**
  * Mobile navigation drawer toggle
@@ -52,61 +35,42 @@ function initMobileMenu() {
  * Dual-discipline Hero Mode Switcher (Hybrid / Web / Roblox)
  */
 function initHeroModeSwitcher() {
-    const buttons = document.querySelectorAll('[data-hero-mode]');
+    const pillButtons = document.querySelectorAll('button[data-hero-mode][aria-pressed]');
+    const allTriggers = document.querySelectorAll('[data-hero-mode]');
     const subtitleEl = document.getElementById('hero-dynamic-subtitle');
+    const stageProfile = document.getElementById('hero-stage-profile');
     const stageRoblox = document.getElementById('hero-stage-roblox');
     const stageWeb = document.getElementById('hero-stage-web');
-    const glowPrimary = document.getElementById('hero-glow-primary');
-    const glowSecondary = document.getElementById('hero-glow-secondary');
 
-    if (!buttons.length) return;
+    if (!allTriggers.length) return;
 
     const modeCopy = {
-        hybrid: 'Merakit aplikasi web modern (Laravel, Next.js, Express) sekaligus membangun dunia 3D Roblox bernuansa lokal Indonesia—mulai dari horor co-op Setan Panjang: Begu Ganjang hingga map santai Bersantai Sejenak di Danau Toba.',
-        web: 'Membangun web full-stack modern yang sudah teruji di GitHub @yoelsiahaan551 & live di Vercel—seperti BradkeryWeb, Pengaduan Masyarakat, TicketWave QR, hingga SmartSchool & Perpustakaan.',
-        roblox: 'Mendesain map 3D & sistem Luau modular via Rojo di Roblox Studio (@yoelaseli): horor survival co-op Setan Panjang: Begu Ganjang (KM 20) dan wisata santai Danau Toba Bersantai Sejenak.',
+        profile: 'Merakit aplikasi web full-stack (Laravel, Next.js, Express) sekaligus membangun dunia 3D Roblox bernuansa lokal Indonesia—mulai dari horor co-op Setan Panjang: Begu Ganjang hingga map santai Bersantai Sejenak di Danau Toba.',
+        web: 'Membangun aplikasi web modern yang terpublikasi di GitHub @yoelsiahaan551 & live di Vercel—meliputi BradkeryWeb, Pengaduan Masyarakat, hingga SmartSchool & Perpustakaan.',
+        roblox: 'Mendesain lingkungan 3D & skrip Luau modular berbasis Rojo di Roblox Studio (@yoelaseli): horor survival co-op Setan Panjang: Begu Ganjang (KM 20) dan wisata santai Danau Toba Bersantai Sejenak.',
     };
 
     const setActiveMode = (mode) => {
-        buttons.forEach((btn) => {
+        pillButtons.forEach((btn) => {
             const active = btn.dataset.heroMode === mode;
             btn.setAttribute('aria-pressed', String(active));
-            btn.classList.toggle('bg-white', active);
-            btn.classList.toggle('text-zinc-950', active);
+            btn.classList.toggle('bg-[#261B15]', active);
+            btn.classList.toggle('text-[#F7F3EC]', active);
             btn.classList.toggle('shadow-sm', active);
-            btn.classList.toggle('text-zinc-400', !active);
-            btn.classList.toggle('hover:text-white', !active);
+            btn.classList.toggle('text-[#6E5A4B]', !active);
+            btn.classList.toggle('hover:text-[#261B15]', !active);
         });
 
         if (subtitleEl && modeCopy[mode]) {
             subtitleEl.textContent = modeCopy[mode];
         }
 
-        if (stageRoblox && stageWeb) {
-            if (mode === 'web') {
-                stageRoblox.classList.add('hidden');
-                stageWeb.classList.remove('hidden');
-            } else {
-                stageWeb.classList.add('hidden');
-                stageRoblox.classList.remove('hidden');
-            }
-        }
-
-        if (glowPrimary && glowSecondary) {
-            if (mode === 'web') {
-                glowPrimary.style.opacity = '0.9';
-                glowSecondary.style.opacity = '0.2';
-            } else if (mode === 'roblox') {
-                glowPrimary.style.opacity = '0.2';
-                glowSecondary.style.opacity = '0.95';
-            } else {
-                glowPrimary.style.opacity = '0.65';
-                glowSecondary.style.opacity = '0.65';
-            }
-        }
+        stageProfile?.classList.toggle('hidden', mode !== 'profile');
+        stageRoblox?.classList.toggle('hidden', mode !== 'roblox');
+        stageWeb?.classList.toggle('hidden', mode !== 'web');
     };
 
-    buttons.forEach((btn) => {
+    allTriggers.forEach((btn) => {
         btn.addEventListener('click', () => setActiveMode(btn.dataset.heroMode));
     });
 }
@@ -127,11 +91,11 @@ function initHeroViewportGallery() {
     thumbButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
             thumbButtons.forEach((item) => {
-                item.classList.remove('border-amber-400/80', 'bg-amber-500/15', 'text-amber-300');
-                item.classList.add('border-white/10', 'bg-zinc-900/80', 'text-zinc-400');
+                item.classList.remove('border-[#261B15]', 'bg-[#261B15]', 'text-[#F7F3EC]');
+                item.classList.add('border-[#E4DACB]', 'bg-[#F7F3EC]', 'text-[#5E4B3E]');
             });
-            btn.classList.remove('border-white/10', 'bg-zinc-900/80', 'text-zinc-400');
-            btn.classList.add('border-amber-400/80', 'bg-amber-500/15', 'text-amber-300');
+            btn.classList.remove('border-[#E4DACB]', 'bg-[#F7F3EC]', 'text-[#5E4B3E]');
+            btn.classList.add('border-[#261B15]', 'bg-[#261B15]', 'text-[#F7F3EC]');
 
             mainImg.style.opacity = '0.35';
             setTimeout(() => {
@@ -160,7 +124,7 @@ function initTiltCards() {
             const rect = card.getBoundingClientRect();
             const x = (e.clientX - rect.left) / rect.width - 0.5;
             const y = (e.clientY - rect.top) / rect.height - 0.5;
-            card.style.transform = `rotateY(${(x * 7).toFixed(2)}deg) rotateX(${(-y * 7).toFixed(2)}deg)`;
+            card.style.transform = `rotateY(${(x * 5).toFixed(2)}deg) rotateX(${(-y * 5).toFixed(2)}deg)`;
         });
 
         card.addEventListener('mouseleave', () => {
@@ -170,7 +134,7 @@ function initTiltCards() {
 }
 
 /**
- * Interactive project filter tabs (All / Roblox Maps / Web Apps)
+ * Interactive project filter tabs (All / Roblox Maps / Web Projects)
  */
 function initProjectFilters() {
     const filterButtons = document.querySelectorAll('[data-project-filter]');
@@ -186,12 +150,12 @@ function initProjectFilters() {
             filterButtons.forEach((item) => {
                 const isActive = item === btn;
                 item.setAttribute('aria-pressed', String(isActive));
-                item.classList.toggle('bg-white', isActive);
-                item.classList.toggle('text-zinc-950', isActive);
-                item.classList.toggle('border-white', isActive);
-                item.classList.toggle('bg-zinc-900/80', !isActive);
-                item.classList.toggle('text-zinc-400', !isActive);
-                item.classList.toggle('border-white/10', !isActive);
+                item.classList.toggle('bg-[#261B15]', isActive);
+                item.classList.toggle('text-[#F7F3EC]', isActive);
+                item.classList.toggle('border-[#261B15]', isActive);
+                item.classList.toggle('bg-[#FDFBF7]', !isActive);
+                item.classList.toggle('text-[#5E4B3E]', !isActive);
+                item.classList.toggle('border-[#E4DACB]', !isActive);
             });
 
             let visible = 0;
@@ -231,10 +195,11 @@ function initProjectModal() {
 
         const isRoblox = project.category === 'roblox';
 
-        document.getElementById('modal-badge').textContent = project.badge;
-        document.getElementById('modal-badge').className = isRoblox
-            ? 'inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-500/15 px-3 py-1 font-mono text-xs font-medium text-amber-300'
-            : 'inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 font-mono text-xs font-medium text-emerald-300';
+        const badgeEl = document.getElementById('modal-badge');
+        badgeEl.textContent = project.badge;
+        badgeEl.className = isRoblox
+            ? 'inline-flex items-center gap-1.5 rounded-full border border-[#A85D34]/30 bg-[#A85D34]/10 px-3 py-1 font-mono text-xs font-medium text-[#8C4924]'
+            : 'inline-flex items-center gap-1.5 rounded-full border border-[#495E4F]/30 bg-[#495E4F]/10 px-3 py-1 font-mono text-xs font-medium text-[#3B4E40]';
 
         document.getElementById('modal-title').textContent = project.title;
         document.getElementById('modal-subtitle').textContent = project.subtitle;
@@ -246,52 +211,52 @@ function initProjectModal() {
         if (project.image) {
             mediaBox.innerHTML = `
                 <img src="${project.image}" alt="${project.title}" class="h-64 w-full object-cover sm:h-80" />
-                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent"></div>
-                <div class="absolute bottom-3 left-4 flex items-center gap-2 rounded-lg border border-white/10 bg-zinc-950/80 px-3 py-1.5 font-mono text-[11px] text-amber-300 backdrop-blur-md">
-                    <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#261B15]/80 via-transparent to-transparent"></div>
+                <div class="absolute bottom-3 left-4 flex items-center gap-2 rounded-full border border-[#F7F3EC]/25 bg-[#261B15]/85 px-3.5 py-1.5 font-mono text-[11px] text-[#F7F3EC] backdrop-blur-md">
+                    <span class="h-2 w-2 rounded-full bg-[#D98B5F]"></span>
                     OFFICIAL ROBLOX EXPERIENCE · @yoelaseli
                 </div>
             `;
         } else if (project.preview_type === 'toba') {
             mediaBox.innerHTML = `
-                <div class="relative flex h-60 w-full flex-col justify-between overflow-hidden bg-gradient-to-b from-[#1e1b2e] via-[#3a2634] to-[#0b1f2e] p-6 sm:h-68">
-                    <div class="flex items-center justify-between">
-                        <span class="rounded-md border border-amber-400/30 bg-zinc-950/75 px-3 py-1 font-mono text-[11px] text-amber-300">
+                <div class="relative flex h-60 w-full flex-col justify-between overflow-hidden bg-gradient-to-b from-[#3E2C22] via-[#6F4A33] to-[#2B201A] p-6 sm:h-64">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pr-12">
+                        <span class="rounded-full border border-[#F7F3EC]/20 bg-[#261B15]/60 px-3 py-1 font-mono text-[11px] text-[#F2D3B3]">
                             DANAU TOBA &amp; SAMOSIR · EPSG:32647
                         </span>
-                        <span class="rounded-md border border-emerald-400/25 bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] text-emerald-300">
+                        <span class="rounded-full border border-[#F7F3EC]/20 bg-[#261B15]/60 px-3 py-1 font-mono text-[11px] text-[#E6DDD0]">
                             10,240 × 9,472 STUDS
                         </span>
                     </div>
-                    <div class="space-y-1.5 font-mono text-xs text-zinc-200">
-                        <div class="text-amber-300">-- Bersantai Sejenak · LakeToba GeographicConfig.luau</div>
-                        <div class="text-zinc-300">Origin: 2.640338° N, 98.831591° E · Elevasi Danau: 901m ASL</div>
-                        <div class="text-zinc-400">Sistem Aktif: BianglalaLights · Fishing · Kite · HighlandWind · ChillMusicPlayer (20 tracks)</div>
+                    <div class="space-y-1.5 font-mono text-xs text-[#F7F3EC]">
+                        <div class="text-[#F2C69B]">-- Bersantai Sejenak · LakeToba GeographicConfig.luau</div>
+                        <div class="text-[#E6DDD0]">Origin: 2.640338° N, 98.831591° E · Elevasi Danau: 901m ASL</div>
+                        <div class="text-[#D4C4B2]">Sistem: BianglalaLights · Fishing · Kite · HighlandWind · ChillMusicPlayer (20 tracks)</div>
                     </div>
                 </div>
             `;
         } else {
             mediaBox.innerHTML = `
-                <div class="flex h-56 w-full flex-col justify-between bg-zinc-950 bg-architect-grid p-6 sm:h-64">
-                    <div class="flex items-center justify-between">
+                <div class="flex h-56 w-full flex-col justify-between bg-[#261B15] p-6 sm:h-60">
+                    <div class="flex items-center justify-between pr-12">
                         <div class="flex items-center gap-1.5">
-                            <span class="h-2.5 w-2.5 rounded-full bg-rose-500/70"></span>
-                            <span class="h-2.5 w-2.5 rounded-full bg-amber-500/70"></span>
-                            <span class="h-2.5 w-2.5 rounded-full bg-emerald-500/70"></span>
+                            <span class="h-2.5 w-2.5 rounded-full bg-[#C47A5A]"></span>
+                            <span class="h-2.5 w-2.5 rounded-full bg-[#D6A672]"></span>
+                            <span class="h-2.5 w-2.5 rounded-full bg-[#89A08E]"></span>
                         </div>
-                        <span class="rounded-md border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] text-emerald-300">
+                        <span class="rounded-full border border-[#F7F3EC]/15 bg-[#F7F3EC]/10 px-3 py-1 font-mono text-[11px] text-[#E9DFD1]">
                             GITHUB · @yoelsiahaan551
                         </span>
                     </div>
-                    <div class="space-y-2 font-mono text-xs text-zinc-300">
-                        <div class="text-emerald-400">$ git remote show ${project.slug}</div>
-                        <div class="text-zinc-400">→ Stack: ${(project.tech_stack || []).join(' · ')}</div>
-                        <div class="text-zinc-400">→ Repository: <span class="text-emerald-300">${project.secondary_url || project.live_url || 'github.com/yoelsiahaan551'}</span></div>
+                    <div class="space-y-2 font-mono text-xs text-[#E9DFD1]">
+                        <div class="text-[#DF9C72]">$ git remote show ${project.slug}</div>
+                        <div class="text-[#C7B8A8]">→ Stack: ${(project.tech_stack || []).join(' · ')}</div>
+                        <div class="truncate text-[#C7B8A8]">→ URL: <span class="text-[#F7F3EC]">${project.live_url || 'github.com/yoelsiahaan551'}</span></div>
                     </div>
                     <div class="grid grid-cols-3 gap-2">
-                        <div class="h-2 rounded-full bg-emerald-500/40"></div>
-                        <div class="h-2 rounded-full bg-emerald-400/25"></div>
-                        <div class="h-2 rounded-full bg-amber-400/30"></div>
+                        <div class="h-1.5 rounded-full bg-[#A85D34]/70"></div>
+                        <div class="h-1.5 rounded-full bg-[#89A08E]/60"></div>
+                        <div class="h-1.5 rounded-full bg-[#D6A672]/50"></div>
                     </div>
                 </div>
             `;
@@ -301,9 +266,9 @@ function initProjectModal() {
         metricsBox.innerHTML = (project.metrics || [])
             .map(
                 (m) => `
-                <div class="rounded-xl border border-white/8 bg-zinc-900/70 p-3.5">
-                    <div class="font-display text-lg font-bold ${isRoblox ? 'text-amber-300' : 'text-emerald-300'}">${m.value}</div>
-                    <div class="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-zinc-500">${m.label}</div>
+                <div class="rounded-2xl border border-[#E4DACB] bg-[#F7F3EC] p-3.5">
+                    <div class="font-serif text-2xl leading-none ${isRoblox ? 'text-[#A85D34]' : 'text-[#261B15]'}">${m.value}</div>
+                    <div class="mt-1.5 font-mono text-[10px] uppercase tracking-wider text-[#8B7564]">${m.label}</div>
                 </div>
             `
             )
@@ -313,7 +278,7 @@ function initProjectModal() {
         stackBox.innerHTML = (project.tech_stack || [])
             .map(
                 (tag) =>
-                    `<span class="rounded-lg border border-white/10 bg-zinc-900 px-3 py-1 font-mono text-xs text-zinc-300">${tag}</span>`
+                    `<span class="rounded-full border border-[#E4DACB] bg-[#F7F3EC] px-3 py-1 font-mono text-xs text-[#5E4B3E]">${tag}</span>`
             )
             .join('');
 
@@ -327,7 +292,7 @@ function initProjectModal() {
                       ? 'Buka Live Website ↗'
                       : 'Lihat Repository GitHub ↗';
                 links.push(
-                    `<a href="${project.live_url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl border ${isRoblox ? 'border-amber-400/40 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25' : 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25'} px-4 py-2.5 font-mono text-xs font-semibold transition">${label}</a>`
+                    `<a href="${project.live_url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border ${isRoblox ? 'border-[#A85D34] bg-[#A85D34] text-[#FDFBF7] hover:bg-[#8C4924]' : 'border-[#495E4F] bg-[#495E4F] text-[#FDFBF7] hover:bg-[#3A4D3F]'} px-4 py-2.5 font-mono text-xs font-semibold transition">${label}</a>`
                 );
             }
             if (project.secondary_url && project.secondary_url.startsWith('http')) {
@@ -335,7 +300,7 @@ function initProjectModal() {
                     ? 'Source Code GitHub ↗'
                     : 'Profil Roblox ↗';
                 links.push(
-                    `<a href="${project.secondary_url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-zinc-900 px-4 py-2.5 font-mono text-xs font-medium text-zinc-200 transition hover:border-white/35 hover:text-white">${secLabel}</a>`
+                    `<a href="${project.secondary_url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-[#D8CBB8] bg-[#F7F3EC] px-4 py-2.5 font-mono text-xs font-medium text-[#261B15] transition hover:border-[#261B15]">${secLabel}</a>`
                 );
             }
             linksBox.innerHTML = links.join('');
@@ -380,7 +345,7 @@ function initProjectModal() {
 
         const msgField = document.getElementById('inquiry-message');
         if (msgField && !msgField.value.trim()) {
-            msgField.value = `Halo! Saya tertarik membuat proyek dengan kualitas serupa "${title}". Berikut gambaran konsep saya: `;
+            msgField.value = `Halo Yoel! Saya tertarik membuat proyek dengan kualitas serupa "${title}". Berikut gambaran konsep saya: `;
         }
 
         document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
@@ -411,12 +376,12 @@ function initScrollReveal() {
                 }
             });
         },
-        { threshold: 0.01, rootMargin: '80px 0px 80px 0px' }
+        { threshold: 0.01, rootMargin: '120px 0px 120px 0px' }
     );
 
     document.querySelectorAll('.reveal').forEach((el) => {
         const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight + 80) {
+        if (rect.top < window.innerHeight + 120) {
             revealElement(el);
         } else {
             observer.observe(el);
@@ -435,20 +400,17 @@ function initInquiryForm() {
     const feedbackBox = document.getElementById('inquiry-feedback');
     const countBadge = document.getElementById('inquiry-count-badge');
 
-    // Sync service card highlight styles
     const serviceRadios = form.querySelectorAll('input[name="service_type"]');
     const syncServiceCards = () => {
         serviceRadios.forEach((radio) => {
             const label = radio.closest('label');
             if (!label) return;
             const active = radio.checked;
-            const isAmber = radio.value === 'roblox_map';
-            label.classList.toggle('border-emerald-400/70', active && !isAmber);
-            label.classList.toggle('bg-emerald-500/10', active && !isAmber);
-            label.classList.toggle('border-amber-400/70', active && isAmber);
-            label.classList.toggle('bg-amber-500/10', active && isAmber);
-            label.classList.toggle('border-white/10', !active);
-            label.classList.toggle('bg-zinc-900/60', !active);
+            label.classList.toggle('border-[#261B15]', active);
+            label.classList.toggle('bg-[#EFE8DC]', active);
+            label.classList.toggle('shadow-sm', active);
+            label.classList.toggle('border-[#E4DACB]', !active);
+            label.classList.toggle('bg-[#F7F3EC]/60', !active);
         });
     };
 
@@ -458,7 +420,6 @@ function initInquiryForm() {
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
 
-        // Clear previous errors
         form.querySelectorAll('[data-error-for]').forEach((el) => {
             el.textContent = '';
             el.classList.add('hidden');
@@ -472,7 +433,7 @@ function initInquiryForm() {
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
                 <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
             </svg>
-            <span>Mengirim Brief ke Server...</span>
+            <span>Mengirim Brief...</span>
         `;
 
         try {
@@ -497,7 +458,7 @@ function initInquiryForm() {
                         errEl.classList.remove('hidden');
                     }
                 });
-                feedbackBox.className = 'rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200';
+                feedbackBox.className = 'rounded-2xl border border-[#B84A39]/30 bg-[#B84A39]/10 px-4 py-3 text-sm text-[#8F3223]';
                 feedbackBox.textContent = 'Mohon lengkapi beberapa kolom yang masih ditandai merah di bawah.';
                 feedbackBox.classList.remove('hidden');
                 return;
@@ -507,13 +468,13 @@ function initInquiryForm() {
                 throw new Error(data.message || 'Terjadi kendala saat menyimpan brief.');
             }
 
-            feedbackBox.className = 'rounded-xl border border-emerald-400/35 bg-emerald-500/15 px-4 py-3.5 text-sm text-emerald-200';
+            feedbackBox.className = 'rounded-2xl border border-[#495E4F]/30 bg-[#495E4F]/10 px-4 py-3.5 text-sm text-[#2F4234]';
             feedbackBox.innerHTML = `
                 <div class="flex items-start gap-3">
-                    <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400/20 text-emerald-300">✓</span>
+                    <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#495E4F] text-xs text-[#FDFBF7]">✓</span>
                     <div>
-                        <p class="font-semibold text-white">Brief #${data.inquiry_id} berhasil masuk ke database Laravel!</p>
-                        <p class="mt-0.5 text-xs text-emerald-200/80">${data.message}</p>
+                        <p class="font-semibold text-[#261B15]">Brief #${data.inquiry_id} berhasil masuk ke database Laravel!</p>
+                        <p class="mt-0.5 text-xs text-[#495E4F]">${data.message}</p>
                     </div>
                 </div>
             `;
@@ -526,7 +487,7 @@ function initInquiryForm() {
             form.reset();
             syncServiceCards();
         } catch (err) {
-            feedbackBox.className = 'rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200';
+            feedbackBox.className = 'rounded-2xl border border-[#B84A39]/30 bg-[#B84A39]/10 px-4 py-3 text-sm text-[#8F3223]';
             feedbackBox.textContent = err.message || 'Gagal menghubungi server. Coba lagi sesaat lagi.';
             feedbackBox.classList.remove('hidden');
         } finally {
