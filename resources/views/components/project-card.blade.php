@@ -12,7 +12,7 @@
 <article
     data-project-card
     data-category="{{ $project->category }}"
-    class="reveal editorial-card editorial-card-hover group flex flex-col overflow-hidden rounded-[26px]"
+    class="reveal editorial-card editorial-card-hover card-sheen group flex flex-col overflow-hidden rounded-[26px]"
 >
     {{-- Visual Header: Official Roblox Image OR Warm Editorial Bespoke UI Preview --}}
     <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-[#E4DACB] bg-[#EFE8DC]">
@@ -30,7 +30,7 @@
                 <div class="pointer-events-none absolute right-10 top-6 h-24 w-24 rounded-full bg-[#F5C58B]/40 blur-2xl"></div>
                 <svg class="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 400 250" preserveAspectRatio="none" fill="none">
                     {{-- Warm Setting Sun --}}
-                    <circle cx="305" cy="94" r="24" fill="#F7D3A2" fill-opacity="0.88" />
+                    <circle class="animate-sun-glow" cx="305" cy="94" r="24" fill="#F7D3A2" fill-opacity="0.88" />
                     {{-- Layered Samosir Highland Hills in Warm Olive & Umber --}}
                     <path d="M0 155 Q70 105 145 138 T290 120 T400 148 L400 250 L0 250 Z" fill="#495E4F" fill-opacity="0.72" />
                     <path d="M0 175 Q95 132 195 164 T400 155 L400 250 L0 250 Z" fill="#2E3B32" />
@@ -38,22 +38,33 @@
                     <rect x="0" y="176" width="400" height="74" fill="#231E1B" fill-opacity="0.9" />
                     <line x1="255" y1="190" x2="355" y2="190" stroke="#F5C58B" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round" />
                     <line x1="275" y1="202" x2="335" y2="202" stroke="#E09B6B" stroke-opacity="0.38" stroke-width="1.5" stroke-linecap="round" />
-                    {{-- Bianglala (Ferris Wheel) on the hill --}}
+                    {{-- Animated Spinning Bianglala (Ferris Wheel) on the hill --}}
                     <g transform="translate(88, 128)">
-                        <circle cx="0" cy="0" r="24" stroke="#F7D3A2" stroke-width="1.5" stroke-dasharray="4 3" />
-                        <circle cx="0" cy="0" r="14" stroke="#E6DDD0" stroke-opacity="0.55" stroke-width="1" />
                         <line x1="0" y1="0" x2="-12" y2="34" stroke="#F7F3EC" stroke-opacity="0.65" stroke-width="1.5" />
                         <line x1="0" y1="0" x2="12" y2="34" stroke="#F7F3EC" stroke-opacity="0.65" stroke-width="1.5" />
-                        <circle cx="0" cy="-24" r="2.3" fill="#F5C58B" />
-                        <circle cx="24" cy="0" r="2.3" fill="#F7F3EC" />
-                        <circle cx="-24" cy="0" r="2.3" fill="#F7F3EC" />
-                        <circle cx="17" cy="-17" r="2.3" fill="#E09B6B" />
-                        <circle cx="-17" cy="-17" r="2.3" fill="#E09B6B" />
+                        <g class="animate-ferris-spin">
+                            <circle cx="0" cy="0" r="24" stroke="#F7D3A2" stroke-width="1.5" stroke-dasharray="4 3" />
+                            <circle cx="0" cy="0" r="14" stroke="#E6DDD0" stroke-opacity="0.55" stroke-width="1" />
+                            <line x1="-24" y1="0" x2="24" y2="0" stroke="#F7D3A2" stroke-opacity="0.35" stroke-width="0.9" />
+                            <line x1="0" y1="-24" x2="0" y2="24" stroke="#F7D3A2" stroke-opacity="0.35" stroke-width="0.9" />
+                            <circle cx="0" cy="-24" r="2.5" fill="#F5C58B" />
+                            <circle cx="0" cy="24" r="2.5" fill="#F5C58B" />
+                            <circle cx="24" cy="0" r="2.5" fill="#F7F3EC" />
+                            <circle cx="-24" cy="0" r="2.5" fill="#F7F3EC" />
+                            <circle cx="17" cy="-17" r="2.3" fill="#E09B6B" />
+                            <circle cx="-17" cy="-17" r="2.3" fill="#E09B6B" />
+                            <circle cx="17" cy="17" r="2.3" fill="#E09B6B" />
+                            <circle cx="-17" cy="17" r="2.3" fill="#E09B6B" />
+                        </g>
                     </g>
-                    {{-- Flying Kites --}}
-                    <polygon points="215,62 222,70 215,78 208,70" fill="#F7D3A2" fill-opacity="0.95" />
-                    <path d="M215 78 Q210 92 220 102" stroke="#F7F3EC" stroke-opacity="0.55" stroke-width="1" />
-                    <polygon points="248,48 253,54 248,60 243,54" fill="#E09B6B" fill-opacity="0.9" />
+                    {{-- Gently Swaying Kites in Highland Wind --}}
+                    <g class="animate-kite-sway">
+                        <polygon points="215,62 222,70 215,78 208,70" fill="#F7D3A2" fill-opacity="0.95" />
+                        <path d="M215 78 Q210 92 220 102" stroke="#F7F3EC" stroke-opacity="0.55" stroke-width="1" />
+                    </g>
+                    <g class="animate-kite-sway" style="animation-delay: -1.4s;">
+                        <polygon points="248,48 253,54 248,60 243,54" fill="#E09B6B" fill-opacity="0.9" />
+                    </g>
                 </svg>
 
                 <div class="relative z-10 flex items-center justify-end">

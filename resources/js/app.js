@@ -1,13 +1,117 @@
 document.addEventListener('DOMContentLoaded', () => {
+    initScrollProgress();
     initMobileMenu();
     initHeroModeSwitcher();
     initHeroViewportGallery();
     initTiltCards();
+    initCowCompanion();
     initProjectFilters();
     initProjectModal();
     initScrollReveal();
     initInquiryForm();
 });
+
+/**
+ * Smooth top scroll progress bar
+ */
+function initScrollProgress() {
+    const bar = document.getElementById('scroll-progress-bar');
+    if (!bar) return;
+
+    const update = () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        bar.style.width = `${pct.toFixed(2)}%`;
+    };
+
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+}
+
+/**
+ * Cute floating emoji burst animation at any element or click coordinates
+ */
+function spawnEmojiBurst(x, y, emojis = ['🐮', '✨', '☕', '🐄', '⭐']) {
+    const count = 9;
+    for (let i = 0; i < count; i++) {
+        const span = document.createElement('span');
+        span.className = 'emoji-burst-particle';
+        span.textContent = emojis[i % emojis.length];
+        span.style.left = `${x}px`;
+        span.style.top = `${y}px`;
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const dist = 42 + Math.random() * 58;
+        const tx = Math.cos(angle) * dist;
+        const ty = Math.sin(angle) * dist - 34;
+        const rot = `${Math.round((Math.random() - 0.5) * 55)}deg`;
+
+        span.style.setProperty('--tx', `${tx.toFixed(1)}px`);
+        span.style.setProperty('--ty', `${ty.toFixed(1)}px`);
+        span.style.setProperty('--rot', rot);
+
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 980);
+    }
+}
+
+/**
+ * Interactive Cute Cow Mascot Companion & Moo! Sticker Reactions
+ */
+function initCowCompanion() {
+    const cowTriggers = document.querySelectorAll('[data-cow-trigger]');
+    const cornerBtn = document.getElementById('cow-corner-btn');
+    const cornerBubble = document.getElementById('cow-corner-bubble');
+    const cornerText = document.getElementById('cow-corner-text');
+
+    const lines = [
+        'Moo! Jangan lupa ngopi dulu ☕🐮',
+        'Berani main Setan Panjang sendirian? 👻🚂',
+        'Laravel 13 + Tailwind v4, sat-set anti lemot! 🚀',
+        'Capek ngoding? Santai dulu di Danau Toba 🌊🎡',
+        '100% bebas bug... kayaknya sih 🐮✨',
+        'Halo! Klik kartu proyek buat lihat detailnya ya 💻',
+        'Mau kolaborasi web atau map Roblox? Gas kirim brief! 💌',
+    ];
+
+    let lineIdx = 0;
+    let hideTimer = null;
+
+    const showBubble = (customMsg = null) => {
+        if (!cornerBubble || !cornerText) return;
+        cornerText.textContent = customMsg || lines[lineIdx % lines.length];
+        lineIdx += 1;
+
+        cornerBubble.classList.remove('hidden');
+        cornerBubble.classList.remove('animate-bubble-pop');
+        void cornerBubble.offsetWidth;
+        cornerBubble.classList.add('animate-bubble-pop');
+
+        if (hideTimer) clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+            cornerBubble.classList.add('hidden');
+        }, 4200);
+    };
+
+    cowTriggers.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const cx = e.clientX || rect.left + rect.width / 2;
+            const cy = e.clientY || rect.top + rect.height / 2;
+            spawnEmojiBurst(cx, cy);
+            showBubble(btn.dataset.cowMessage || null);
+        });
+    });
+
+    if (cornerBtn) {
+        cornerBtn.addEventListener('click', (e) => {
+            const rect = cornerBtn.getBoundingClientRect();
+            spawnEmojiBurst(rect.left + rect.width / 2, rect.top);
+            showBubble();
+        });
+    }
+}
 
 /**
  * Mobile navigation drawer toggle
@@ -32,7 +136,7 @@ function initMobileMenu() {
 }
 
 /**
- * Dual-discipline Hero Mode Switcher (Hybrid / Web / Roblox)
+ * Dual-discipline Hero Mode Switcher (Profile / Roblox / Web)
  */
 function initHeroModeSwitcher() {
     const pillButtons = document.querySelectorAll('button[data-hero-mode][aria-pressed]');
@@ -65,9 +169,21 @@ function initHeroModeSwitcher() {
             subtitleEl.textContent = modeCopy[mode];
         }
 
-        stageProfile?.classList.toggle('hidden', mode !== 'profile');
-        stageRoblox?.classList.toggle('hidden', mode !== 'roblox');
-        stageWeb?.classList.toggle('hidden', mode !== 'web');
+        const targets = [
+            { el: stageProfile, show: mode === 'profile' },
+            { el: stageRoblox, show: mode === 'roblox' },
+            { el: stageWeb, show: mode === 'web' },
+        ];
+
+        targets.forEach(({ el, show }) => {
+            if (!el) return;
+            el.classList.toggle('hidden', !show);
+            if (show) {
+                el.classList.remove('animate-bubble-pop');
+                void el.offsetWidth;
+                el.classList.add('animate-bubble-pop');
+            }
+        });
     };
 
     allTriggers.forEach((btn) => {
@@ -390,7 +506,7 @@ function initScrollReveal() {
 }
 
 /**
- * AJAX Laravel Inquiry Form with validation feedback & database persistence
+ * AJAX Laravel Inquiry Form with validation feedback & celebratory emoji burst
  */
 function initInquiryForm() {
     const form = document.getElementById('inquiry-form');
@@ -473,12 +589,15 @@ function initInquiryForm() {
                 <div class="flex items-start gap-3">
                     <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#495E4F] text-xs text-[#FDFBF7]">✓</span>
                     <div>
-                        <p class="font-semibold text-[#261B15]">Brief #${data.inquiry_id} berhasil masuk ke database Laravel!</p>
+                        <p class="font-semibold text-[#261B15]">Brief #${data.inquiry_id} berhasil masuk ke database Laravel! 🐮🎉</p>
                         <p class="mt-0.5 text-xs text-[#495E4F]">${data.message}</p>
                     </div>
                 </div>
             `;
             feedbackBox.classList.remove('hidden');
+
+            const btnRect = submitBtn.getBoundingClientRect();
+            spawnEmojiBurst(btnRect.left + btnRect.width / 2, btnRect.top, ['🎉', '🐮', '✨', '🚀', '☕']);
 
             if (countBadge && typeof data.total_inquiries !== 'undefined') {
                 countBadge.textContent = `${data.total_inquiries} Brief Tersimpan`;

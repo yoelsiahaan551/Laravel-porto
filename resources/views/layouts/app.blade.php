@@ -27,6 +27,11 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="relative min-h-screen bg-[#F7F3EC] text-[#261B15] antialiased selection:bg-[#A85D34]/20 selection:text-[#261B15]">
+    {{-- Smooth Top Scroll Progress Indicator --}}
+    <div class="pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] bg-transparent">
+        <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-[#261B15] via-[#A85D34] to-[#D98B5F] transition-[width] duration-75"></div>
+    </div>
+
     {{-- Fine archival paper grain + subtle drafting grid --}}
     <div class="paper-grain pointer-events-none fixed inset-0 z-10"></div>
     <div class="bg-editorial-grid pointer-events-none fixed inset-0 z-0 [mask-image:radial-gradient(ellipse_at_top,black_35%,transparent_82%)]"></div>
@@ -61,6 +66,27 @@
                 </div>
             </div>
         </footer>
+    </div>
+
+    {{-- Cute Interactive Corner Cow Mascot Companion --}}
+    <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2">
+        <div
+            id="cow-corner-bubble"
+            class="hidden max-w-[240px] rounded-2xl rounded-br-sm border border-[#DFD3C3] bg-[#FDFBF7] px-4 py-2.5 text-xs font-medium leading-relaxed text-[#261B15] shadow-xl shadow-[#261B15]/15"
+        >
+            <p id="cow-corner-text"></p>
+        </div>
+
+        <button
+            id="cow-corner-btn"
+            type="button"
+            aria-label="Sapa maskot sapi lucu Yoel"
+            title="Klik aku! Moo~"
+            class="group flex h-12 cursor-pointer items-center gap-2 rounded-full border border-[#DFD3C3] bg-[#261B15] px-4 text-sm font-semibold text-[#F7F3EC] shadow-lg shadow-[#261B15]/20 transition hover:-translate-y-1 hover:bg-[#A85D34]"
+        >
+            <span class="animate-cow-wiggle text-lg">🐮</span>
+            <span class="hidden font-mono text-[11px] sm:inline">Moo~</span>
+        </button>
     </div>
 
     @stack('scripts')

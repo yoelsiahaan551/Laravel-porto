@@ -6,6 +6,28 @@
     {{-- 1. EDITORIAL HERO SECTION --}}
     <x-hero :projects="$projects" />
 
+    {{-- 1.5 PLAYFUL INFINITE MARQUEE RIBBON --}}
+    <div class="marquee-wrapper overflow-hidden border-y border-[#3B2B22] bg-[#261B15] py-3.5 text-[#F7F3EC]">
+        <div class="marquee-track flex items-center gap-8 font-mono text-xs tracking-wide">
+            @for ($loopCopy = 0; $loopCopy < 2; $loopCopy++)
+                <span class="flex items-center gap-2"><span>🐮</span><span>YOEL SIAHAAN</span></span>
+                <span class="text-[#A85D34]">✦</span>
+                <span>LARAVEL 13 &amp; TAILWIND V4</span>
+                <span class="text-[#A85D34]">✦</span>
+                <span class="flex items-center gap-2"><span>🚂</span><span>SETAN PANJANG: BEGU GANJANG</span></span>
+                <span class="text-[#A85D34]">✦</span>
+                <span class="flex items-center gap-2"><span>🎡</span><span>BERSANTAI SEJENAK · DANAU TOBA</span></span>
+                <span class="text-[#A85D34]">✦</span>
+                <span>NEXT.JS 16 &amp; EXPRESS</span>
+                <span class="text-[#A85D34]">✦</span>
+                <span class="flex items-center gap-2"><span>🎮</span><span>ROBLOX STUDIO &amp; ROJO LUAU</span></span>
+                <span class="text-[#A85D34]">✦</span>
+                <span class="flex items-center gap-2"><span>☕</span><span>OPEN FOR COLLABORATION</span></span>
+                <span class="text-[#A85D34] pr-4">✦</span>
+            @endfor
+        </div>
+    </div>
+
     {{-- 2. ARCHITECTURAL METRICS RIBBON --}}
     <section class="border-y border-[#E4DACB] bg-[#EFE8DC]/70">
         <div class="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-[#DFD3C3] px-6 lg:grid-cols-4 lg:divide-y-0 lg:px-8">
