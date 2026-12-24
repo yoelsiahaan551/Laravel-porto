@@ -30,7 +30,7 @@ class PortfolioTest extends TestCase
     {
         $this->seed(ProjectSeeder::class);
 
-        $response = $this->getJson('/api/projects/setan-panjang-begu-ganjang');
+        $response = $this->getJson('/projects/setan-panjang-begu-ganjang');
 
         $response->assertOk()
             ->assertJsonPath('project.slug', 'setan-panjang-begu-ganjang')
