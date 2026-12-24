@@ -22,7 +22,7 @@ class PortfolioTest extends TestCase
         $response->assertSee('Bersantai Sejenak');
         $response->assertSee('BradkeryWeb');
         $response->assertSee('Pengaduan Masyarakat');
-        $response->assertSee('SmartSchool &amp; Perpustakaan', false);
+        $response->assertDontSee('SmartSchool');
         $response->assertDontSee('TicketWave');
     }
 

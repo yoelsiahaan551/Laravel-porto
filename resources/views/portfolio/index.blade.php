@@ -62,8 +62,8 @@
                 </p>
             </div>
 
-            {{-- Interactive Editorial Filter Pills --}}
-            <div class="flex flex-col items-start gap-2 md:items-end">
+            {{-- Interactive Editorial Filter Pills + Carousel Controls --}}
+            <div class="flex flex-col items-start gap-3 md:items-end">
                 <div class="flex flex-wrap items-center gap-2">
                     <button
                         type="button"
@@ -90,16 +90,42 @@
                         💻 Web Projects ({{ $projects->where('category', 'web')->count() }})
                     </button>
                 </div>
-                <span id="visible-projects-count" class="font-mono text-[11px] text-[#8B7564]">
-                    {{ $projects->count() }} Proyek Ditampilkan
-                </span>
+                <div class="flex items-center gap-3">
+                    <span id="visible-projects-count" class="font-mono text-[11px] text-[#8B7564]">
+                        {{ $projects->count() }} Proyek · Geser horizontal →
+                    </span>
+                    <div class="flex items-center gap-1.5">
+                        <button
+                            id="carousel-prev"
+                            type="button"
+                            aria-label="Geser proyek ke kiri"
+                            class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#DFD3C3] bg-[#FDFBF7] text-sm font-semibold text-[#261B15] transition hover:border-[#261B15] hover:bg-[#261B15] hover:text-[#F7F3EC] disabled:cursor-not-allowed disabled:opacity-35"
+                        >
+                            ←
+                        </button>
+                        <button
+                            id="carousel-next"
+                            type="button"
+                            aria-label="Geser proyek ke kanan"
+                            class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#DFD3C3] bg-[#FDFBF7] text-sm font-semibold text-[#261B15] transition hover:border-[#261B15] hover:bg-[#261B15] hover:text-[#F7F3EC] disabled:cursor-not-allowed disabled:opacity-35"
+                        >
+                            →
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <div class="mt-12 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-            @foreach ($projects as $project)
-                <x-project-card :project="$project" />
-            @endforeach
+        {{-- Single-Row Horizontal Sliding Carousel Track --}}
+        <div class="relative mt-10">
+            <div
+                id="projects-carousel"
+                class="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4 pt-2"
+            >
+                @foreach ($projects as $project)
+                    <x-project-card :project="$project" />
+                @endforeach
+            </div>
         </div>
     </section>
 

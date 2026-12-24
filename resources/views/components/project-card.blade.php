@@ -12,7 +12,7 @@
 <article
     data-project-card
     data-category="{{ $project->category }}"
-    class="reveal editorial-card editorial-card-hover card-sheen group flex flex-col overflow-hidden rounded-[26px]"
+    class="reveal editorial-card editorial-card-hover card-sheen group flex w-[85vw] shrink-0 snap-start flex-col overflow-hidden rounded-[26px] sm:w-[360px] lg:w-[372px]"
 >
     {{-- Visual Header: Official Roblox Image OR Warm Editorial Bespoke UI Preview --}}
     <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-[#E4DACB] bg-[#EFE8DC]">

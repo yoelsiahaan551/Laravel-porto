@@ -102,29 +102,6 @@ class ProjectSeeder extends Seeder
                 'featured' => false,
                 'sort_order' => 4,
             ],
-            [
-                'slug' => 'smartschool-perpustakaan',
-                'title' => 'SmartSchool & Perpustakaan',
-                'subtitle' => 'Suite Sistem Informasi Sekolah & Perpustakaan Digital',
-                'category' => 'web',
-                'badge' => 'Web Education · Next.js',
-                'description' => 'Rangkaian aplikasi web pendidikan terdiri dari SmartSchool Frontend dan Sistem Perpustakaan Digital dengan autentikasi NextAuth, manajemen katalog & peminjaman buku MySQL, serta validasi skema ketat menggunakan Zod.',
-                'challenge' => 'Menyederhanakan administrasi sekolah dan sirkulasi perpustakaan dalam antarmuka modern yang mudah dipahami siswa maupun pustakawan.',
-                'solution' => 'Menerapkan Next.js App Router, Tailwind CSS v4, NextAuth session middleware, validasi input Zod, dan animasi transisi Framer Motion untuk pengalaman pengguna yang gesit.',
-                'image' => null,
-                'preview_type' => 'api',
-                'metrics' => [
-                    ['label' => 'Modul', 'value' => '2 Repos'],
-                    ['label' => 'Auth', 'value' => 'NextAuth'],
-                    ['label' => 'Validasi', 'value' => 'Zod v4'],
-                    ['label' => 'Database', 'value' => 'MySQL'],
-                ],
-                'tech_stack' => ['Next.js 16', 'React 19', 'NextAuth', 'MySQL', 'Zod & Tailwind v4'],
-                'live_url' => 'https://github.com/yoelsiahaan551/SmartSchool-frontend',
-                'secondary_url' => 'https://github.com/yoelsiahaan551/Perpustakaan',
-                'featured' => false,
-                'sort_order' => 5,
-            ],
         ];
 
         $validSlugs = array_column($projects, 'slug');

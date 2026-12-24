@@ -260,7 +260,7 @@
     <span class="text-[#C7B8A8]">'name'</span>   =&gt; <span class="text-[#F2D3B3]">'Yoel Siahaan 🐮'</span>,
     <span class="text-[#C7B8A8]">'github'</span> =&gt; <span class="text-[#F2D3B3]">'@yoelsiahaan551'</span>,
     <span class="text-[#C7B8A8]">'web'</span>    =&gt; [<span class="text-[#9AB59F]">'Laravel'</span>, <span class="text-[#9AB59F]">'Next.js 16'</span>, <span class="text-[#9AB59F]">'Express'</span>, <span class="text-[#9AB59F]">'Tailwind v4'</span>],
-    <span class="text-[#C7B8A8]">'live'</span>   =&gt; [<span class="text-[#E09B6B]">'BradkeryWeb'</span>, <span class="text-[#E09B6B]">'PengaduanMasyarakat'</span>, <span class="text-[#E09B6B]">'SmartSchool'</span>],
+    <span class="text-[#C7B8A8]">'live'</span>   =&gt; [<span class="text-[#E09B6B]">'BradkeryWeb'</span>, <span class="text-[#E09B6B]">'PengaduanMasyarakat'</span>],
     <span class="text-[#C7B8A8]">'roblox'</span> =&gt; [<span class="text-[#F2D3B3]">'Setan Panjang: Begu Ganjang'</span>, <span class="text-[#F2D3B3]">'Bersantai Sejenak'</span>],
 ];<span class="ml-1 inline-block h-3.5 w-1.5 animate-pulse bg-[#E09B6B] align-middle"></span></code></pre>
 

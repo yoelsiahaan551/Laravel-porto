@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initTiltCards();
     initCowCompanion();
     initProjectFilters();
+    initProjectCarousel();
     initProjectModal();
     initScrollReveal();
     initInquiryForm();
@@ -150,7 +151,7 @@ function initHeroModeSwitcher() {
 
     const modeCopy = {
         profile: 'Merakit aplikasi web full-stack (Laravel, Next.js, Express) sekaligus membangun dunia 3D Roblox bernuansa lokal Indonesia—mulai dari horor co-op Setan Panjang: Begu Ganjang hingga map santai Bersantai Sejenak di Danau Toba.',
-        web: 'Membangun aplikasi web modern yang terpublikasi di GitHub @yoelsiahaan551 & live di Vercel—meliputi BradkeryWeb, Pengaduan Masyarakat, hingga SmartSchool & Perpustakaan.',
+        web: 'Membangun aplikasi web full-stack modern yang terpublikasi di GitHub @yoelsiahaan551 & live di Vercel—seperti BradkeryWeb dan sistem Pengaduan Masyarakat.',
         roblox: 'Mendesain lingkungan 3D & skrip Luau modular berbasis Rojo di Roblox Studio (@yoelaseli): horor survival co-op Setan Panjang: Begu Ganjang (KM 20) dan wisata santai Danau Toba Bersantai Sejenak.',
     };
 
@@ -286,10 +287,49 @@ function initProjectFilters() {
             });
 
             if (counterEl) {
-                counterEl.textContent = `${visible} Proyek Ditampilkan`;
+                counterEl.textContent = `${visible} Proyek · Geser horizontal →`;
+            }
+
+            const track = document.getElementById('projects-carousel');
+            if (track) {
+                track.scrollTo({ left: 0, behavior: 'smooth' });
+                setTimeout(() => track.dispatchEvent(new Event('scroll')), 260);
             }
         });
     });
+}
+
+/**
+ * Horizontal Carousel Previous / Next buttons & drag-to-scroll for Projects
+ */
+function initProjectCarousel() {
+    const track = document.getElementById('projects-carousel');
+    const prevBtn = document.getElementById('carousel-prev');
+    const nextBtn = document.getElementById('carousel-next');
+    if (!track || !prevBtn || !nextBtn) return;
+
+    const getStep = () => {
+        const firstVisible = track.querySelector('[data-project-card]:not(.hidden)');
+        return firstVisible ? firstVisible.getBoundingClientRect().width + 24 : 380;
+    };
+
+    const updateButtons = () => {
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        prevBtn.disabled = track.scrollLeft <= 4;
+        nextBtn.disabled = track.scrollLeft >= maxScroll - 4 || maxScroll <= 4;
+    };
+
+    prevBtn.addEventListener('click', () => {
+        track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+    });
+
+    nextBtn.addEventListener('click', () => {
+        track.scrollBy({ left: getStep(), behavior: 'smooth' });
+    });
+
+    track.addEventListener('scroll', updateButtons, { passive: true });
+    window.addEventListener('resize', updateButtons);
+    updateButtons();
 }
 
 /**
