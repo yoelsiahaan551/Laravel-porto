@@ -6,6 +6,18 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Yoel Siahaan — Web Developer & Roblox 3D Map Creator')</title>
     <meta name="description" content="Portofolio resmi Yoel Siahaan (@yoelsiahaan551) — Web Developer (Laravel, Next.js, Express) & Roblox Studio Map Creator di balik Setan Panjang: Begu Ganjang dan Bersantai Sejenak Danau Toba.">
+    <link rel="canonical" href="https://laravel-porto-eight.vercel.app/">
+
+    {{-- OpenGraph & Social Share Preview (WhatsApp, LinkedIn, Discord, X) --}}
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://laravel-porto-eight.vercel.app/">
+    <meta property="og:title" content="Yoel Siahaan — Web Developer & Roblox 3D Map Creator">
+    <meta property="og:description" content="Portofolio Web Full-Stack (Laravel, Next.js, Express) & Map Game Roblox (Setan Panjang: Begu Ganjang, Bersantai Sejenak Danau Toba).">
+    <meta property="og:image" content="https://laravel-porto-eight.vercel.app/images/yoel-profile-studio.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Yoel Siahaan — Web Developer & Roblox 3D Map Creator">
+    <meta name="twitter:description" content="Portofolio Web Full-Stack & Roblox 3D Map Creator Indonesia.">
+    <meta name="twitter:image" content="https://laravel-porto-eight.vercel.app/images/yoel-profile-studio.jpg">
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23261B15'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='28' fill='%23F7F3EC'%3EYS%3C/text%3E%3C/svg%3E">
 

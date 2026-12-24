@@ -29,6 +29,7 @@
     ],
     "env": {
         "APP_NAME": "Yoel Siahaan Portfolio",
+        "APP_URL": "https://laravel-porto-eight.vercel.app",
         "APP_ENV": "production",
         "APP_DEBUG": "false",
         "APP_CONFIG_CACHE": "/tmp/bootstrap/cache/config.php",
